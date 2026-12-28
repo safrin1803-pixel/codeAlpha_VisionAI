@@ -1,0 +1,13 @@
+path: C:\Users\ADMIN\OneDrive\Desktop\Code alpha\Artificial intelligence internship\object
+  detection\datasets
+train: images/train
+val: images/val
+test: images/test
+nc: 6
+names:
+  0: Person
+  1: Car
+  2: Motorcycle
+  3: Bus
+  4: Truck
+  5: Bicycle

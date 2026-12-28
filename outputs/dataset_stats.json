@@ -1,0 +1,54 @@
+{
+  "dataset_ready": true,
+  "total_valid_images": 71,
+  "duplicates_removed": 0,
+  "invalid_removed": 0,
+  "splits": {
+    "train": {
+      "images": 49,
+      "annotations": 224,
+      "class_counts": {
+        "Person": 153,
+        "Car": 44,
+        "Motorcycle": 3,
+        "Bus": 7,
+        "Truck": 11,
+        "Bicycle": 6
+      }
+    },
+    "val": {
+      "images": 14,
+      "annotations": 74,
+      "class_counts": {
+        "Person": 71,
+        "Car": 1,
+        "Motorcycle": 2,
+        "Bus": 0,
+        "Truck": 0,
+        "Bicycle": 0
+      }
+    },
+    "test": {
+      "images": 8,
+      "annotations": 32,
+      "class_counts": {
+        "Person": 30,
+        "Car": 1,
+        "Motorcycle": 0,
+        "Bus": 0,
+        "Truck": 1,
+        "Bicycle": 0
+      }
+    }
+  },
+  "class_distribution": {
+    "Person": 254,
+    "Car": 46,
+    "Motorcycle": 5,
+    "Bus": 7,
+    "Truck": 12,
+    "Bicycle": 6
+  },
+  "total_annotations": 330,
+  "dataset_yaml": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Code alpha\\Artificial intelligence internship\\object detection\\training\\dataset.yaml"
+}

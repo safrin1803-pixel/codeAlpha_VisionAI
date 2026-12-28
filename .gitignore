@@ -1,0 +1,31 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Datasets & Heavy Outputs
+datasets/raw/
+datasets/images/
+datasets/labels/
+outputs/uploads/
+outputs/processed_videos/
+outputs/training_runs/
+outputs/evaluations/
+
+# Keep small custom trained model best.pt, ignore large pretrained/cache weights
+models/yolo11n.pt
+*.onnx
+*.engine
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
