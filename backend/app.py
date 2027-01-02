@@ -3,11 +3,13 @@ Flask REST API & Video Streaming Server for the AI-Powered Object Detection,
 Tracking, Counting & Custom YOLO11 Training System.
 """
 
+import base64
 import csv
 import io
 import json
 import os
 import sys
+import uuid
 from pathlib import Path
 from typing import Any, Dict
 
@@ -196,14 +198,22 @@ def detect_image():
 
     detections, inf_ms = detector.infer_frame(frame, conf=conf, iou=iou, use_tracking=False)
     annotated = draw_annotations(frame, detections, show_trajectories=False)
-    out_name = f"img_{secure_filename(file.filename or 'capture.jpg')}"
+    out_name = f"img_{uuid.uuid4().hex[:10]}.jpg"
     cv2.imwrite(str(SCREENSHOTS_DIR / out_name), annotated)
+
+    ok_enc, buf = cv2.imencode(".jpg", annotated, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    annotated_b64 = (
+        "data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode("ascii")
+        if ok_enc
+        else None
+    )
 
     return jsonify(
         {
             "detections": detections,
             "inference_ms": inf_ms,
             "annotated_url": f"/api/screenshots/{out_name}",
+            "annotated_image": annotated_b64,
             "counts": {
                 cls: sum(1 for d in detections if d["class_name"] == cls)
                 for cls in TARGET_CLASSES

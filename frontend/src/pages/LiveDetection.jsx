@@ -234,7 +234,11 @@ export default function LiveDetection({ notify }) {
         {imgResult && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
             <div className="lg:col-span-2 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
-              <img src={imgResult.annotated_url} alt="Annotated Detection" className="w-full max-h-96 object-contain mx-auto" />
+              <img
+                src={imgResult.annotated_image || imgResult.annotated_url}
+                alt="Annotated Detection"
+                className="w-full max-h-96 object-contain mx-auto"
+              />
             </div>
             <div className="bg-slate-950/70 rounded-xl border border-slate-800 p-4 space-y-3">
               <div className="flex justify-between text-xs">
