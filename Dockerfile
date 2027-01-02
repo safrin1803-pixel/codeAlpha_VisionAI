@@ -26,7 +26,8 @@ COPY backend/ ./backend/
 COPY models/ ./models/
 COPY training/ ./training/
 
-RUN mkdir -p outputs/processed_videos outputs/screenshots outputs/reports outputs/uploads outputs/evaluations outputs/training_runs datasets
+RUN mkdir -p outputs/processed_videos outputs/screenshots outputs/reports outputs/uploads outputs/evaluations outputs/training_runs datasets && \
+    chmod -R 777 /app
 
 EXPOSE 7860
 
